@@ -1,0 +1,120 @@
+/*-- scss:defaults --*/
+
+// fonts
+$font-family-sans-serif: "Palatino Linotype", "Book Antiqua", Palatino,
+  FreeSerif, serif !default;
+
+// colors
+$body-bg: #f0f1eb !default;
+$body-color: #5a5a5a !default;
+$link-color: #51483d !default;
+$selection-bg: #26351c !default;
+$asd:#5a5a5a65 !default;
+
+// headings
+$presentation-heading-font: "Palatino Linotype", "Book Antiqua", Palatino,
+  FreeSerif, serif !default;
+$presentation-heading-color: #44aa99ff !default;
+$presentation-h1-font-size: 2em;
+$presentation-font-smaller: 0.7;
+
+// statements
+$statement-font-color: darken($body-color,15%);
+
+// boxes
+$box-radius: 10px;
+$box-border-width: 6px;
+$box-child-radius: $box-radius - $box-border-width;
+
+$titlebox-bg: rgb(125, 167, 182);
+$thmbox-bg: lighten($body-color, 15%);
+// darken($textbox-bg, 10%);
+$box-text: $body-bg;//lighten($body-color, 60%);
+$box-border-color: $titlebox-bg;
+
+
+
+
+
+/*-- scss:rules --*/
+
+.reveal a {
+  line-height: 1.3em;
+}
+
+
+.statement {
+  border-style:solid none solid none;
+  border-width:2px;
+  border-color:rgb(125, 167, 182);
+
+  padding:10px 30px;
+}
+
+.thmbox {
+  color: $box-text;
+  background-color: $thmbox-bg;
+  
+
+  display: flex;
+  flex-direction: column;
+
+  margin:auto!important;
+
+  border-bottom: $box-border-width solid $box-border-color;
+  border-radius: $box-radius $box-radius 0px 0px;
+}
+
+.titlebox {
+    background-color: $titlebox-bg;
+    color: $box-text;
+
+    z-index: 99;
+
+    flex: 1;
+
+    padding: 0px 20px 0px 20px;
+
+    border-radius: $box-child-radius $box-child-radius 0px 0px;
+  }
+
+
+.textbox {
+  // border-radius: $box-child-radius 0px;
+  
+
+  margin: 0;
+
+  padding: 0px 20px 0px 20px;
+
+  flex: 1;
+}
+
+.fragment.right-expandable{
+  width: 0;
+
+  padding-left: 0;
+  padding-right: 0;
+  background-color:rgb(199, 199, 199)
+
+  // content-visibility: hidden;
+}
+
+.fragment.right-expandable.visible{
+  transition: all 1s;
+  
+  padding:30px;
+  padding-left:3vw;
+  width: 40vw;
+
+  // content-visibility: visible;
+}
+
+// .titlebox + .textbox {
+//   // border-radius: 0px 0px $box-child-radius $box-child-radius;
+// }
+
+
+
+
+/*-- scss:mixins --*/
